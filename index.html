@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio</title>
   <link rel="stylesheet" href="style.css?v=73" />
+  <link rel="stylesheet" href="hero-figure.css?v=1" />
+  <noscript><style>.hero-intro.is-hidden .hero-sticker { opacity: 1; }</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&family=Playfair+Display:ital,wght@1,700&family=IBM+Plex+Serif:ital,wght@1,300;1,400&display=swap" rel="stylesheet" />
@@ -43,7 +45,7 @@
   <main>
 
     <!-- HERO -->
-    <section class="hero-intro">
+    <section class="hero-intro is-hidden">
       <div class="hero-intro__group">
         <img src="azul.svg"      class="hero-sticker hero-sticker--blue-star"   alt="" aria-hidden="true">
         <img src="smile.svg"     class="hero-sticker hero-sticker--sparkle"     alt="" aria-hidden="true">
@@ -64,6 +66,9 @@
           </span>
           About Mariana
         </a>
+      </div>
+      <div class="hero-figure" id="heroFigure">
+        <img src="hero-figure.png?v=1" alt="Illustration of Mariana working on her laptop" width="1055" height="685">
       </div>
     </section>
 
@@ -242,6 +247,7 @@
   </footer>
 
   <script src="js/footer.js" defer></script>
+  <script src="hero-figure.js?v=1" defer></script>
 
   <script>
     document.querySelectorAll('.hero-sticker').forEach(function(el) {
