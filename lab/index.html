@@ -32,6 +32,21 @@ a{color:#141414}a:hover{color:#3b5bdb}
 .bio{background:#eef1fb!important;box-shadow:0 0 0 100vmax #eef1fb;clip-path:inset(0 -100vmax);padding:88px 72px!important}
 @media (max-width:760px){.more .g3{grid-template-columns:1fr!important;gap:0!important;margin-top:16px!important}.more .g3>a{display:grid!important;grid-template-columns:96px minmax(0,1fr);column-gap:16px;align-items:center;padding:16px 0;border-top:1px solid #e3e3e0}.more .g3>a>span:nth-child(1){grid-row:1/3}.more .g3>a>span:nth-child(1) img{aspect-ratio:1/1!important}.more .g3>a>span:nth-child(2){margin-top:0!important;font-size:16px!important;align-self:end}.more .g3>a>span:nth-child(3){margin-top:2px!important;font-size:13px!important;align-self:start}}
 @media (max-width:760px){.hero-c{height:auto!important;padding:28px 24px 0!important}.herotext{margin-top:56px!important}.hc-h1{font-size:52px!important}.hc-h1>span:last-child{flex-wrap:wrap!important;white-space:normal!important}.hc-bio{margin:28px 0 0!important;width:auto!important;font-size:16px!important}.hc-fig{position:relative!important;right:auto!important;bottom:auto!important;width:100%!important;height:auto!important;aspect-ratio:700/455;margin-top:40px;margin-bottom:-5.78%}.hc-fig img{height:100%!important}}
+.fimg .stage{position:absolute;inset:0;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fimg:hover .stage{transform:scale(1.03)}
+.phone{position:absolute;display:block;height:80%;aspect-ratio:430/898;border:6px solid #141414;border-radius:28px;overflow:hidden;background:#0d0d14;box-shadow:0 22px 44px rgba(20,20,60,.18)}
+.phone video,.phone img{display:block;width:100%;height:100%;object-fit:cover}
+.phone .scroll{object-position:50% 0%;animation:scrollpage 22s ease-in-out infinite alternate}
+.phone .scroll.slow{animation-duration:30s;animation-delay:-6s}
+@keyframes scrollpage{0%,8%{object-position:50% 0%}92%,100%{object-position:50% 100%}}
+.p1{left:24%;top:10%;transform:rotate(-4deg)}
+.p2{left:52%;top:4%;transform:rotate(3deg)}
+@media (prefers-reduced-motion:reduce){.phone .scroll{animation:none}}
+.laptop{position:absolute;left:5%;top:16%;width:70%;display:block;filter:drop-shadow(0 22px 30px rgba(20,20,60,.16))}
+.laptop .screen{display:block;aspect-ratio:16/10;border:9px solid #141414;border-bottom-width:12px;border-radius:14px 14px 0 0;overflow:hidden;background:#ffffff}
+.laptop .screen img{display:block;width:100%;height:100%;object-fit:cover}
+.laptop .base{display:block;height:12px;margin:0 -8%;background:#c9cdd8;border-radius:0 0 14px 14px}
+.p3{left:auto;right:7%;top:30%;height:62%}
 </style>
 
 </head>
@@ -77,7 +92,7 @@ a{color:#141414}a:hover{color:#3b5bdb}
     <p style="margin: 14px 0 0; max-width: 460px; font-size: 15px; line-height: 1.55; color: #4a4a4a">Two projects that show how I work, from research to the final screens.</p>
     <div style="display: flex; flex-direction: column; gap: 96px; margin-top: 56px">
     <article class="feat" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center">
-      <a href="#" class="pj fimg" style="display: block; overflow: hidden; background: #ededeb"><img class="zi" src="assets/g_celestia.jpg" alt="Celestia app screens on two phones" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"></a><div>
+      <a href="#" class="pj fimg" aria-label="Celestia app screens playing on two phones" style="position: relative; display: block; aspect-ratio: 4 / 3; overflow: visible; background: #eef1fb"><span class="stage"><span class="phone p1"><video src="assets/vid/celestia-a.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></span><span class="phone p2"><video src="assets/vid/celestia-b.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></span></span></a><div>
         <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #3b5bdb">UX CASE STUDY</p>
         <h3 style="margin: 12px 0 0; font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em">Celestia</h3>
         <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #333333">A horoscope app that feels personal, with daily readings built around Love, Emotions, Mind and Career. I took it end to end, from research and the design system to the final build.</p>
@@ -90,7 +105,7 @@ a{color:#141414}a:hover{color:#3b5bdb}
         <h3 style="margin: 12px 0 0; font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em">Lifelong Learning Canada</h3>
         <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #333333">A nonprofit that helps people fund any kind of learning. As a volunteer, I’m redesigning and building their whole website, starting from who visits it and why.</p>
         <a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 20px; font-size: 15px; font-weight: 700; color: #3b5bdb; text-decoration: none">View case study <span aria-hidden="true">→</span></a>
-      </div><a href="#" class="pj fimg" style="display: block; overflow: hidden; background: #ededeb"><img class="zi" src="assets/g_lifelong.jpg" alt="Lifelong Learning Canada website on two phones" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"></a>
+      </div><a href="#" class="pj fimg" aria-label="Lifelong Learning Canada website scrolling on two phones" style="position: relative; display: block; aspect-ratio: 4 / 3; overflow: visible; background: #eef1fb"><span class="stage"><span class="laptop"><span class="screen"><img class="scroll slow" src="assets/vid/lifelong-desktop.jpg" alt=""></span><span class="base"></span></span><span class="phone p3"><img class="scroll" src="assets/vid/lifelong-long.jpg" alt=""></span></span></a>
     </article>
     </div>
     <div class="more" style="margin-top: 96px; padding-top: 0">
@@ -140,5 +155,6 @@ a{color:#141414}a:hover{color:#3b5bdb}
 </div>
 </div>
 
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".phone video").forEach(function(v){v.removeAttribute("autoplay");v.pause();});}</script>
 </body>
 </html>
