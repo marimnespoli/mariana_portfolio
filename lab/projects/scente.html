@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/projects/">
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scenté | Mariana Mesquita</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="/lab/projects/project.css" />
+  <link rel="stylesheet" href="case.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="preload" href="../assets/models/letter-m.glb" as="fetch" crossorigin="anonymous" />
+  <script type="module" src="../js/logo-3d.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #fafafa; color: #000; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Hero ── */
+    .sc-hero {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 80px;
+      align-items: start;
+      padding: 72px 80px 64px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .sc-hero__title {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #000;
+      margin-bottom: var(--space-xs);
+    }
+
+    .sc-hero__desc {
+      font-size: 18px;
+      font-weight: 400;
+      color: #333;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .sc-hero__right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 220px;
+      padding-top: 8px;
+    }
+
+    .sc-meta-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .sc-meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #000;
+    }
+
+    .sc-meta-val {
+      font-size: 13px;
+      font-weight: 400;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .sc-btn {
+      display: inline-block;
+      width: fit-content;
+      align-self: flex-start;
+      border: 2px solid #000;
+      border-radius: 8px;
+      padding: 12px 36px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #000;
+      text-align: center;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      margin-top: var(--space-sm);
+    }
+    .sc-btn:hover { background: rgba(123,112,191,0.08); border-color: #7b70bf; color: #7b70bf; }
+
+    /* ── Intro split ── */
+    .sc-goal-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+      width: 100%;
+      margin-top: var(--section-gap-lg);
+    }
+
+    .sc-goal-split__visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+      background: #F5EFE6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sc-goal-split__visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .sc-goal-split__text {
+      background: #fdf8f5;
+      padding: 72px max(80px, calc((100vw - 1200px) / 2 + 80px)) 72px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    .sc-goal-split__label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #999;
+    }
+
+    .sc-goal-split__heading {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: #000;
+    }
+
+    .sc-goal-split__body {
+      font-size: 15px;
+      font-weight: 400;
+      color: #333;
+      line-height: 1.9;
+    }
+
+    /* ── Before / After comparisons ── */
+    .sc-compare {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--section-gap-lg) 80px 0;
+    }
+
+    .sc-compare__title {
+      text-align: center;
+      margin-bottom: var(--space-sm);
+    }
+
+    .sc-compare__row {
+      display: flex;
+      gap: clamp(16px, 3vw, 40px);
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .sc-compare__col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sc-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+    .sc-pisc--before { background: #fff; color: #000; border: 1.5px solid #000; }
+    .sc-pisc--after  { background: #000; color: #fff; border: 1.5px solid #000; }
+
+    .sc-compare__img {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e4e4e4;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      background: #fff;
+    }
+    .sc-compare__img img {
+      width: 100%;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .sc-compare--piece .sc-compare__col { max-width: 440px; }
+    .sc-compare--full .sc-compare__col { max-width: 320px; }
+
+    /* ── Lightbox ── */
+    .sc-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .sc-lightbox.is-open { display: block; }
+    .sc-lightbox__img {
+      max-width: min(900px, 90vw);
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.4);
+    }
+    .sc-lightbox__close {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      color: #000;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1001;
+    }
+
+    .sc-compare + .sc-compare {
+      padding-top: var(--space-lg);
+    }
+
+    /* ── Editorial text + cards ── */
+    .sc-text {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--section-gap-lg) 80px 0;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      column-gap: 80px;
+      align-items: start;
+    }
+    .sc-text .project-section-title {
+      text-align: left;
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.88px;
+      line-height: 1.2;
+    }
+    .sc-text__body { display: flex; flex-direction: column; gap: 16px; }
+    .sc-text__body p { font-size: 16px; color: #444; line-height: 1.9; }
+    .sc-text__body strong { color: #111; font-weight: 600; }
+
+    .sc-cards {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: var(--space-lg) 60px 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xs);
+    }
+    .sc-card {
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 15px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sc-card--title .project-section-title {
+      text-align: left;
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.88px;
+      line-height: 1.2;
+    }
+    .sc-card__step {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #7b70bf;
+      text-transform: uppercase;
+    }
+    .sc-card__label { font-size: 17px; font-weight: 700; color: #000; letter-spacing: -0.01em; }
+    .sc-card__body { font-size: 14px; color: #444; line-height: 1.55; }
+
+    /* ── Design system ── */
+    .sc-system .sc-compare__img img { cursor: zoom-in; }
+    .sc-system__list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: var(--space-sm);
+    }
+    .sc-system__list li { display: flex; flex-direction: column; gap: 6px; }
+    .sc-system__list strong { font-size: 15px; font-weight: 700; color: #000; }
+    .sc-system__list span { font-size: 15px; color: #333; line-height: 1.7; }
+
+    .sc-system--narrow .sc-compare__img { max-width: 760px; margin: 0 auto; }
+
+    /* ── Final ── */
+    .sc-final {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--section-gap-lg) 80px var(--section-gap-lg);
+      text-align: center;
+    }
+
+    .sc-final__title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.88px;
+      text-transform: uppercase;
+      color: #000;
+      margin-bottom: var(--space-xs);
+    }
+
+    .sc-final__body {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.9;
+      max-width: 560px;
+      margin: 0 auto var(--space-sm);
+    }
+
+    .sc-final__buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .sc-final__btn {
+      border: 2px solid #000;
+      border-radius: 8px;
+      padding: 12px 36px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #000;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .sc-final__btn:hover { background: rgba(123,112,191,0.08); border-color: #7b70bf; color: #7b70bf; }
+
+    @media (max-width: 860px) {
+      .sc-hero { grid-template-columns: 1fr; padding: 48px 24px 40px; gap: 32px; }
+      .sc-goal-split { grid-template-columns: 1fr; }
+      .sc-goal-split__visual { min-height: 280px; }
+      .sc-goal-split__text { padding: 48px 24px; }
+      .sc-compare { padding-left: 24px; padding-right: 24px; }
+      .sc-compare__row { flex-direction: column; align-items: center; }
+      .sc-final { padding-left: 24px; padding-right: 24px; }
+      .sc-system__list { grid-template-columns: 1fr; gap: 24px; }
+      .sc-text { grid-template-columns: 1fr; gap: 24px; padding: var(--space-lg) 24px 0; }
+      .sc-cards { grid-template-columns: 1fr; padding: var(--space-md) 24px 0; }
+    }
+  </style>
+<style>
+:root{--font-heading:'Inter',sans-serif}
+h1,h2,h3{font-family:'Inter',sans-serif}
+a:hover,.cs-nav a:hover,.cs2-project-link:hover,.cs2-meta-link:hover{color:#3b5bdb!important;opacity:1!important}
+.cs2-btn--outline:hover{border-color:#3b5bdb!important;color:#3b5bdb!important}
+.cs2-btn--primary:hover{background:#3b5bdb!important;border-color:#3b5bdb!important;color:#fff!important}
+::selection{background:#3b5bdb;color:#fff}
+</style>
+</head>
+<body>
+
+  <header class="header-row">
+    <a href="/lab/" class="header__logo" data-logo-3d data-model="../assets/models/letter-m.glb" data-fallback="../assets/models/letter-m-fallback.png" aria-label="Home">
+      <canvas class="header__logo-canvas" aria-hidden="true"></canvas>
+      <img class="header__logo-fallback" src="../assets/models/letter-m-fallback.png" alt="" />
+    </a>
+    <nav class="header__nav-pill">
+      <a href="/lab/#work" class="header__nav-link">Work</a>
+      <a href="/lab/#about" class="header__nav-link">About</a>
+      <a href="https://www.linkedin.com/in/mariana-mesquita-16845829a/" target="_blank" class="header__nav-link">LinkedIn</a>
+      <a href="https://github.com/marimnespoli" target="_blank" class="header__nav-link">GitHub</a>
+    </nav>
+    <div class="header-row__spacer" aria-hidden="true"></div>
+  </header>
+
+  <main>
+
+    <!-- ─── Hero ─── -->
+    <section class="sc-hero">
+      <div class="sc-hero__left">
+        <h1 class="sc-hero__title">Scenté</h1>
+        <p class="sc-hero__desc">Scenté is a candle brand I made up. I designed and coded its first website in HTML and CSS, then came back to it later to design the whole store in Figma.</p>
+      </div>
+      <div class="sc-hero__right">
+        <div class="sc-meta-group">
+          <span class="sc-meta-label">Project Scope</span>
+          <span class="sc-meta-val">UI/UX Design · Branding · Web Design</span>
+        </div>
+        <div class="sc-meta-group">
+          <span class="sc-meta-label">Skills</span>
+          <span class="sc-meta-val">Figma · Prototyping · HTML · CSS</span>
+        </div>
+        <div class="sc-meta-group">
+          <span class="sc-meta-label">Pages</span>
+          <span class="sc-meta-val">Home · About · Shop · Product · Contact · Cart</span>
+        </div>
+        <a href="https://www.figma.com/design/tzMHCASsXgZLubw8n10tKq/Scent%C3%A9" target="_blank" class="sc-btn">View Figma File</a>
+      </div>
+    </section>
+
+    <!-- ─── Intro split ─── -->
+    <div class="sc-goal-split">
+      <div class="sc-goal-split__visual">
+        <img src="scente-page-home.jpg" alt="Scenté home page" />
+      </div>
+      <div class="sc-goal-split__text">
+        <span class="sc-goal-split__label">The Challenge</span>
+        <h2 class="sc-goal-split__heading">Invent a small candle brand and give it a store that feels like autumn.</h2>
+        <p class="sc-goal-split__body">I wanted to design an online store from scratch, so I created the brand too. Scenté starts with one collection, an autumn one: Pumpkin Spice, Apple Cider, Vanilla Cashmere. Everything else came from that feeling of lighting a candle on a cold evening.</p>
+      </div>
+    </div>
+
+    <!-- ─── The Story ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">The Story</h2>
+        <div class="pf-lead">
+          <p>Scenté isn't a real company. I invented it so I could design a store from the brand up, without anyone telling me what it should look like. The idea was two friends who started making candles together, and that became the About page.</p>
+          <p>Since the first collection is for autumn, the colors came from the season: deep brown, warm cream, a rusty red for the headings and a soft butter yellow for the buttons. For the type I mixed an elegant serif with a monospace, so it feels a little handmade, like a label on a jar.</p>
+          <p>My first version was a single landing page I coded myself. Later I came back to it and designed the rest of the store: About, Shop, the product page, Contact and Cart, on desktop and mobile.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Who it's for ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">Who It's For</h2>
+        <div class="pf-lead"><p>I created two personas, based on the two main reasons people buy candles. Both have the same problem: you can’t smell a candle through a screen.</p></div>
+        <div class="pf-cards">
+          <div class="pf-card">
+            <span class="pf-card__label">Chloé, the gift giver</span>
+            <p class="pf-card__body">“I want a gift that feels thoughtful, but I can’t smell it through the screen.” She needs scents named after real ingredients, clear prices and delivery times before checkout.</p>
+          </div>
+          <div class="pf-card">
+            <span class="pf-card__label">Priya, the evening ritual</span>
+            <p class="pf-card__body">“After a long shift I light a candle to switch off. I want to know what I’m breathing in.” She needs ingredients in plain words, care tips and the story of who makes the candles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Moodboard ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">Moodboard and Identity</h2>
+        <div class="pf-lead"><p>Before designing, I collected references to find the mood of the brand: autumn light, real ingredients and amber glass. The palette, the photos and the type of the store all came from this board.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#f3e6cf">
+          <div class="pf-browser"><div class="pf-browser__view"><img class="pf-zoom" src="scente-moodboard.jpg" alt="Scenté moodboard, palette and type" loading="lazy" /></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Sitemap and flows ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">Sitemap and User Flows</h2>
+        <div class="pf-lead"><p>The product page is new: it's where people decide to buy. Chloé decides by the scent notes and checks delivery times in the cart. Priya reads the ingredients on the product page and confirms them in the FAQ.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#ece3d3">
+          <div class="pf-grid2" style="display:grid;gap:24px">
+            <div class="pf-browser"><div class="pf-browser__view"><img class="pf-zoom" src="scente-sitemap.png" alt="Scenté sitemap" loading="lazy" /></div></div>
+            <div class="pf-browser"><div class="pf-browser__view"><img class="pf-zoom" src="scente-flows.png" alt="Scenté user flows for Chloé and Priya" loading="lazy" /></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Details ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">Details I Cared About</h2>
+        <div class="pf-cards">
+          <div class="pf-card">
+            <span class="pf-card__label">Photos first</span>
+            <p class="pf-card__body">Candles sell by how they look and feel, so the product photos are big and the name and price sit quietly below them.</p>
+          </div>
+          <div class="pf-card">
+            <span class="pf-card__label">A calm cart</span>
+            <p class="pf-card__body">Removing an item shows a small Undo, the order summary stays in view, and shipping and returns info sit right under the checkout button.</p>
+          </div>
+          <div class="pf-card">
+            <span class="pf-card__label">One store, six pages</span>
+            <p class="pf-card__body">The same header, footer, buttons and spacing on every page, so going from Home to Cart feels like the same place.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Wireframes ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">Wireframes</h2>
+        <div class="pf-lead"><p>I started every page in grey, to get the layout right before the photos and colors came in.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#ececec">
+          <div class="pf-grid3">
+            <div class="pf-browser"><div class="pf-browser__bar"><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span></div><div class="pf-browser__view pf-browser__view--crop"><img class="pf-zoom" src="scente-wire-home.jpg" alt="Wireframe of the Scenté home page" loading="lazy" /></div></div>
+            <div class="pf-browser"><div class="pf-browser__bar"><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span></div><div class="pf-browser__view pf-browser__view--crop"><img class="pf-zoom" src="scente-wire-shop.jpg" alt="Wireframe of the Scenté shop page" loading="lazy" /></div></div>
+            <div class="pf-browser"><div class="pf-browser__bar"><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span></div><div class="pf-browser__view pf-browser__view--crop"><img class="pf-zoom" src="scente-wire-cart.jpg" alt="Wireframe of the Scenté cart page" loading="lazy" /></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── The pages ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">The Store</h2>
+        <div class="pf-lead"><p>Six pages, from the autumn collection on the home page to the cart. On the product page, big photos show the candle next to its ingredients, and the price, Add to cart and Buy now are all at the top. Scroll inside the window to see each page.</p></div>
+        <div class="pf-stage" style="--stage:#f3e6cf">
+          <div class="pf-browser" data-tabs>
+            <div class="pf-browser__bar">
+              <span class="pf-browser__dot"></span><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span>
+              <div class="pf-browser__tabs" role="tablist">
+                <button class="pf-browser__tab is-active" data-src="scente-page-home.jpg" data-alt="Scenté Home page">Home</button>
+                <button class="pf-browser__tab" data-src="scente-page-about.jpg" data-alt="Scenté About page">About</button>
+                <button class="pf-browser__tab" data-src="scente-page-shop.jpg" data-alt="Scenté Shop page">Shop</button>
+                <button class="pf-browser__tab" data-src="scente-page-product.jpg" data-alt="Scenté product page, Pumpkin Spice">Product</button>
+                <button class="pf-browser__tab" data-src="scente-page-contact.jpg" data-alt="Scenté Contact page">Contact</button>
+                <button class="pf-browser__tab" data-src="scente-page-cart.jpg" data-alt="Scenté Cart page">Cart</button>
+              </div>
+            </div>
+            <div class="pf-browser__view pf-browser__view--scroll"><img src="scente-page-home.jpg" alt="Scenté Home page" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Mobile ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">On Mobile</h2>
+        <div class="pf-lead"><p>On the phone, the order summary turns into a checkout bar fixed at the bottom of the cart, so it's always one tap away.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#ece3d3">
+          <div class="pf-phones">
+            <div class="pf-phone"><div class="pf-phone__screen"><img src="scente-m-home.jpg" alt="Scenté home page on mobile" /></div></div>
+            <div class="pf-phone"><div class="pf-phone__screen"><img src="scente-m-product.jpg" alt="Scenté product page on mobile" /></div></div>
+            <div class="pf-phone"><div class="pf-phone__screen"><img src="scente-m-cart.jpg" alt="Scenté cart on mobile" /></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Design system ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">The Design System</h2>
+        <div class="pf-lead"><p>The colors, type, spacing and components live in Figma, so every new page starts from the same pieces.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#f3e6cf">
+          <div class="pf-browser"><div class="pf-browser__view pf-browser__view--crop" style="aspect-ratio:auto;max-height:720px"><img class="pf-zoom" src="scente-design-system.jpg" alt="Scenté design system: colors, typography and spacing" /></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── How I used AI ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">How I Used AI</h2>
+        <div class="pf-cards">
+          <div class="pf-card">
+            <span class="pf-card__label">The small stuff</span>
+            <p class="pf-card__body">Checking alignment and spacing across sections, the things that are easy to miss after looking at the same page for hours.</p>
+          </div>
+          <div class="pf-card">
+            <span class="pf-card__label">Trying ideas</span>
+            <p class="pf-card__body">Before going to Figma, I tried different layouts for pages like Contact and Cart in a quick canvas and kept only what fit the brand.</p>
+          </div>
+          <div class="pf-card">
+            <span class="pf-card__label">Moving faster</span>
+            <p class="pf-card__body">It helped me build the components, mobile versions and wireframes in Figma faster, so I had more time for the design decisions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Final ─── -->
+    <section class="pf-final">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">See the Full Design</h2>
+        <p>The whole store is in Figma, and my first coded version of the site is still live.</p>
+        <div class="pf-btns">
+          <a href="https://www.figma.com/design/tzMHCASsXgZLubw8n10tKq/Scent%C3%A9" target="_blank" class="pf-btn">View Figma File</a>
+          <a href="https://scent-website-sigma.vercel.app" target="_blank" class="pf-btn">View First Version</a>
+          <a href="https://github.com/marimnespoli/Scent-Website" target="_blank" class="pf-btn">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="pf-lightbox" id="pfLightbox"><button class="pf-lightbox__close" aria-label="Close">&times;</button><img alt="" /></div>
+  <script src="case.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/projects/">
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lifelong Learning Canada | Mariana Mesquita</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="/lab/projects/project.css" />
+  <link rel="stylesheet" href="case.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="preload" href="../assets/models/letter-m.glb" as="fetch" crossorigin="anonymous" />
+  <script type="module" src="../js/logo-3d.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #fafafa; color: #000; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Hero ── */
+    .ll-hero {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 80px;
+      align-items: start;
+      padding: 72px 80px 64px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .ll-hero__title {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #000;
+      margin-bottom: var(--space-xs);
+    }
+
+    .ll-hero__desc {
+      font-size: 18px;
+      font-weight: 400;
+      color: #333;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .ll-hero__right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 220px;
+      padding-top: 8px;
+    }
+
+    .ll-meta-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .ll-meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #000;
+    }
+
+    .ll-meta-val {
+      font-size: 13px;
+      font-weight: 400;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .ll-btn {
+      display: inline-block;
+      width: fit-content;
+      align-self: flex-start;
+      border: 2px solid #000;
+      border-radius: 8px;
+      padding: 12px 36px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #000;
+      text-align: center;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      margin-top: var(--space-sm);
+    }
+    .ll-btn:hover { background: rgba(123,112,191,0.08); border-color: #7b70bf; color: #7b70bf; }
+
+    /* ── Intro split ── */
+    .ll-goal-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+      width: 100%;
+      margin-top: var(--section-gap-lg);
+    }
+
+    .ll-goal-split__visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+      background: #EFF5F1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ll-goal-split__visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .ll-goal-split__text {
+      background: #f3f7f4;
+      padding: 72px max(80px, calc((100vw - 1200px) / 2 + 80px)) 72px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    .ll-goal-split__label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #999;
+    }
+
+    .ll-goal-split__heading {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: #000;
+    }
+
+    .ll-goal-split__body {
+      font-size: 15px;
+      font-weight: 400;
+      color: #333;
+      line-height: 1.9;
+    }
+
+    /* ── Before / After comparisons ── */
+    .ll-compare {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--section-gap-lg) 80px 0;
+    }
+
+    .ll-compare__title {
+      text-align: center;
+      margin-bottom: var(--space-sm);
+    }
+
+    .ll-compare__row {
+      display: flex;
+      gap: clamp(16px, 3vw, 40px);
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .ll-compare__col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ll-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+    .ll-pill--before { background: #fff; color: #000; border: 1.5px solid #000; }
+    .ll-pill--after  { background: #000; color: #fff; border: 1.5px solid #000; }
+
+    .ll-compare__img {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e4e4e4;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      background: #fff;
+    }
+    .ll-compare__img img {
+      width: 100%;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .ll-compare--piece .ll-compare__col { max-width: 440px; }
+    .ll-compare--full .ll-compare__col { max-width: 320px; }
+
+    /* ── Lightbox ── */
+    .ll-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .ll-lightbox.is-open { display: block; }
+    .ll-lightbox__img {
+      max-width: min(900px, 90vw);
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.4);
+    }
+    .ll-lightbox__close {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      color: #000;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1001;
+    }
+
+    .ll-compare + .ll-compare {
+      padding-top: var(--space-lg);
+    }
+
+    /* ── Editorial text + cards ── */
+    .ll-text {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--section-gap-lg) 80px 0;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      column-gap: 80px;
+      align-items: start;
+    }
+    .ll-text .project-section-title {
+      text-align: left;
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.88px;
+      line-height: 1.2;
+    }
+    .ll-text__body { display: flex; flex-direction: column; gap: 16px; }
+    .ll-text__body p { font-size: 16px; color: #444; line-height: 1.9; }
+    .ll-text__body strong { color: #111; font-weight: 600; }
+
+    .ll-cards {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: var(--space-lg) 60px 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xs);
+    }
+    .ll-card {
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 15px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ll-card--title .project-section-title {
+      text-align: left;
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.88px;
+      line-height: 1.2;
+    }
+    .ll-card__step {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #7b70bf;
+      text-transform: uppercase;
+    }
+    .ll-card__label { font-size: 17px; font-weight: 700; color: #000; letter-spacing: -0.01em; }
+    .ll-card__body { font-size: 14px; color: #444; line-height: 1.55; }
+
+    /* ── Design system ── */
+    .ll-system .ll-compare__img img { cursor: zoom-in; }
+    .ll-system__list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: var(--space-sm);
+    }
+    .ll-system__list li { display: flex; flex-direction: column; gap: 6px; }
+    .ll-system__list strong { font-size: 15px; font-weight: 700; color: #000; }
+    .ll-system__list span { font-size: 15px; color: #333; line-height: 1.7; }
+
+    /* ── Final ── */
+    .ll-final {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--section-gap-lg) 80px var(--section-gap-lg);
+      text-align: center;
+    }
+
+    .ll-final__title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.88px;
+      text-transform: uppercase;
+      color: #000;
+      margin-bottom: var(--space-xs);
+    }
+
+    .ll-final__body {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.9;
+      max-width: 560px;
+      margin: 0 auto var(--space-sm);
+    }
+
+    .ll-final__buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .ll-final__btn {
+      border: 2px solid #000;
+      border-radius: 8px;
+      padding: 12px 36px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #000;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .ll-final__btn:hover { background: rgba(123,112,191,0.08); border-color: #7b70bf; color: #7b70bf; }
+
+    @media (max-width: 860px) {
+      .ll-hero { grid-template-columns: 1fr; padding: 48px 24px 40px; gap: 32px; }
+      .ll-goal-split { grid-template-columns: 1fr; }
+      .ll-goal-split__visual { min-height: 280px; }
+      .ll-goal-split__text { padding: 48px 24px; }
+      .ll-compare { padding-left: 24px; padding-right: 24px; }
+      .ll-compare__row { flex-direction: column; align-items: center; }
+      .ll-final { padding-left: 24px; padding-right: 24px; }
+      .ll-system__list { grid-template-columns: 1fr; gap: 24px; }
+      .ll-text { grid-template-columns: 1fr; gap: 24px; padding: var(--space-lg) 24px 0; }
+      .ll-cards { grid-template-columns: 1fr; padding: var(--space-md) 24px 0; }
+    }
+  </style>
+<style>
+:root{--font-heading:'Inter',sans-serif}
+h1,h2,h3{font-family:'Inter',sans-serif}
+a:hover,.cs-nav a:hover,.cs2-project-link:hover,.cs2-meta-link:hover{color:#3b5bdb!important;opacity:1!important}
+.cs2-btn--outline:hover{border-color:#3b5bdb!important;color:#3b5bdb!important}
+.cs2-btn--primary:hover{background:#3b5bdb!important;border-color:#3b5bdb!important;color:#fff!important}
+::selection{background:#3b5bdb;color:#fff}
+</style>
+</head>
+<body>
+
+  <header class="header-row">
+    <a href="/lab/" class="header__logo" data-logo-3d data-model="../assets/models/letter-m.glb" data-fallback="../assets/models/letter-m-fallback.png" aria-label="Home">
+      <canvas class="header__logo-canvas" aria-hidden="true"></canvas>
+      <img class="header__logo-fallback" src="../assets/models/letter-m-fallback.png" alt="" />
+    </a>
+    <nav class="header__nav-pill">
+      <a href="/lab/#work" class="header__nav-link">Work</a>
+      <a href="/lab/#about" class="header__nav-link">About</a>
+      <a href="https://www.linkedin.com/in/mariana-mesquita-16845829a/" target="_blank" class="header__nav-link">LinkedIn</a>
+      <a href="https://github.com/marimnespoli" target="_blank" class="header__nav-link">GitHub</a>
+    </nav>
+    <div class="header-row__spacer" aria-hidden="true"></div>
+  </header>
+
+  <main>
+
+    <!-- ─── Hero ─── -->
+    <section class="ll-hero">
+      <div class="ll-hero__left">
+        <h1 class="ll-hero__title">Lifelong Learning Canada</h1>
+        <p class="ll-hero__desc">Lifelong Learning Canada is a nonprofit that helps people fund any kind of learning they need, at any level and at any stage of life. I volunteer with them, and I am redesigning the whole website and building it in WordPress with Elementor.</p>
+      </div>
+      <div class="ll-hero__right">
+        <div class="ll-meta-group">
+          <span class="ll-meta-label">Role</span>
+          <span class="ll-meta-val">Volunteer Web Designer &amp; Developer</span>
+        </div>
+        <div class="ll-meta-group">
+          <span class="ll-meta-label">Timeline</span>
+          <span class="ll-meta-val">Aug 2026 to present</span>
+        </div>
+        <div class="ll-meta-group">
+          <span class="ll-meta-label">Pages</span>
+          <span class="ll-meta-val">Landing · Donate · About Us · Gift of Learning · Resource Hub · Board &amp; Staff · Thank you email</span>
+        </div>
+        <div class="ll-meta-group">
+          <span class="ll-meta-label">Tools</span>
+          <span class="ll-meta-val">Figma · WordPress · Elementor · Claude · ChatGPT</span>
+        </div>
+        <a href="https://www.figma.com/design/nwnEfswx4xMTpzGlQBsQtA/Lifelong-Learning-Canada" target="_blank" class="ll-btn">View Figma File</a>
+      </div>
+    </section>
+
+    <!-- ─── Intro split ─── -->
+    <div class="ll-goal-split">
+      <div class="ll-goal-split__visual">
+        <img src="lifelong-hero-new.jpg" alt="Lifelong Learning Canada redesigned homepage" />
+      </div>
+      <div class="ll-goal-split__text">
+        <span class="ll-goal-split__label">The Challenge</span>
+        <h2 class="ll-goal-split__heading">Give a small charity a website that people understand and trust.</h2>
+        <p class="ll-goal-split__body">All the content was already on lifelonglearn.ca, but it was hard to follow. My task was to reorganize that information, using only what the site already had, and to make it clear what Lifelong Learning Canada does and how they help people.</p>
+      </div>
+    </div>
+
+    <!-- ─── The Context ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">The Context</h2>
+        <div class="pf-lead">
+          <p>Lifelong Learning Canada has been around since 1992, but it's a small organization and that shows. They had few photos of their activities and almost no numbers, like how many people they helped. That was hard, because photos and data are what create a connection with the person on the other side, even to make a donation.</p>
+          <p>The logo is an apple in a strong green, and too much green can feel more like nature than learning. So a lot of my work was making the site feel like learning, without making anything up.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Who it's for ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">Who It's For</h2>
+        <div class="pf-lead"><p>I created two personas, based on the two main reasons people visit the website. They helped me decide what each page needed to say, and what each person should see first.</p></div>
+        <div class="pf-cards">
+          <div class="pf-card">
+            <span class="pf-card__label">Maria, the learner</span>
+            <p class="pf-card__body">“I know what I want to study. I just don’t know how I’d pay for the books and fees.” She needs to see who Gift of Learning is for, the next step in plain language, and stories of people like her.</p>
+          </div>
+          <div class="pf-card">
+            <span class="pf-card__label">David, the donor</span>
+            <p class="pf-card__body">“Show me it’s a real charity and that the money reaches someone. Then I’ll give.” He needs the charity number, the campaign progress and real learner stories before he gives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Sitemap ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">Sitemap</h2>
+        <div class="pf-lead"><p>I mapped every page before designing any screen. I kept the four menus from the live site, so people who already use it still find everything. The Donate page is new: before, the button went straight to Zeffy.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#f4efe6">
+          <div class="pf-browser"><div class="pf-browser__view"><img class="pf-zoom" src="lifelong-sitemap.png" alt="Sitemap of the Lifelong Learning Canada website" loading="lazy" /></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── User flows ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">User Flows</h2>
+        <div class="pf-lead"><p>For a charity, the “purchase” is a donation or a request for support. I mapped each step Maria and David take, where they could give up, and the design answer for each risk.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#ececec">
+          <div class="pf-browser"><div class="pf-browser__view"><img class="pf-zoom" src="lifelong-flows.png" alt="User flows for Maria, the learner, and David, the donor" loading="lazy" /></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Wireframes ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">Wireframes</h2>
+        <div class="pf-lead"><p>Before any colour or photo, I planned the pages in grey, using the real content from the site, to get the order right: what someone needs to see first, and where each page leads next.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#ececec">
+          <div class="pf-grid3">
+            <div class="pf-browser"><div class="pf-browser__bar"><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span></div><div class="pf-browser__view pf-browser__view--crop"><img class="pf-zoom" src="lifelong-wire-home.jpg" alt="Wireframe of the homepage" loading="lazy" /></div></div>
+            <div class="pf-browser"><div class="pf-browser__bar"><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span></div><div class="pf-browser__view pf-browser__view--crop"><img class="pf-zoom" src="lifelong-wire-about.jpg" alt="Wireframe of the About Us page" loading="lazy" /></div></div>
+            <div class="pf-browser"><div class="pf-browser__bar"><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span></div><div class="pf-browser__view pf-browser__view--crop"><img class="pf-zoom" src="lifelong-wire-hub.jpg" alt="Wireframe of the Resource Hub" loading="lazy" /></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── The pages ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">The Pages</h2>
+        <div class="pf-lead">
+          <p>The landing page now explains who Lifelong Learning Canada is, what they do and how they help, before asking anyone to donate. The new Donate page shows the campaign progress, a real learner story and answers about tax receipts. Gift of Learning is written for Maria, and the Resource Hub turns a long list of programs into a search with filters.</p>
+          <p>Scroll inside the window to see each page.</p>
+        </div>
+        <div class="pf-stage" style="--stage:#f4efe6">
+          <div class="pf-browser" data-tabs>
+            <div class="pf-browser__bar">
+              <span class="pf-browser__dot"></span><span class="pf-browser__dot"></span><span class="pf-browser__dot"></span>
+              <div class="pf-browser__tabs" role="tablist">
+                <button class="pf-browser__tab is-active" data-src="lifelong-page-home.jpg" data-alt="Lifelong Learning Canada homepage">Home</button><button class="pf-browser__tab" data-src="lifelong-page-donate.jpg" data-alt="Donate page">Donate</button><button class="pf-browser__tab" data-src="lifelong-page-about.jpg" data-alt="About Us page">About Us</button><button class="pf-browser__tab" data-src="lifelong-page-gift.jpg" data-alt="Gift of Learning page">Gift of Learning</button><button class="pf-browser__tab" data-src="lifelong-page-hub.jpg" data-alt="Resource Hub with the province filter open">Resource Hub</button><button class="pf-browser__tab" data-src="lifelong-page-board.jpg" data-alt="Board and Staff page">Board &amp; Staff</button>
+              </div>
+            </div>
+            <div class="pf-browser__view pf-browser__view--scroll"><img src="lifelong-page-home.jpg" alt="Lifelong Learning Canada homepage" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Empty state ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">When Nothing Matches</h2>
+        <div class="pf-lead"><p>Filters can return zero results. Instead of an empty table, the page says what happened and gives one way out: clear the filters. Photos show real people. Illustrations are for tools and moments like this one.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#ececec">
+          <div class="pf-browser"><div class="pf-browser__view"><img class="pf-zoom" src="lifelong-empty-state.jpg" alt="Resource Hub with 0 resources found" loading="lazy" /></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Mobile ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">On Mobile</h2>
+        <div class="pf-lead"><p>Every page has a mobile version. On small screens the menu opens in its own screen and the resource table turns into cards, so nothing needs side scrolling.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#efeee9">
+          <div class="pf-phones">
+            <div class="pf-phone"><div class="pf-phone__screen"><img src="lifelong-mobile-home.jpg" alt="Homepage on mobile" /></div></div>
+            <div class="pf-phone"><div class="pf-phone__screen"><img src="lifelong-mobile-about.jpg" alt="About Us on mobile" /></div></div>
+            <div class="pf-phone"><div class="pf-phone__screen"><img src="lifelong-mobile-hub.jpg" alt="Resource Hub on mobile" /></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Thank you email ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">After the Donation</h2>
+        <div class="pf-lead"><p>After giving on Zeffy, the donor gets a thank you email. It came from one question: how can people who donate feel closer to the organization? The email confirms the tax receipt, shares real learner stories and shows other ways to help.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#f4efe6">
+          <div class="pf-browser" style="max-width:600px;margin:0 auto"><div class="pf-browser__view pf-browser__view--scroll"><img src="lifelong-page-email.jpg" alt="Thank you email" /></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Design system ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">The Design System</h2>
+        <div class="pf-lead"><p>The site had many pages, but nothing kept them consistent. Colours, text styles, buttons, the header, the footer, cards and filters are all saved in Figma. A warm oat colour balances the green: the light logo green is only a background, and the strong green is only for Donate.</p></div>
+        <div class="pf-stage pf-stage--pad" style="--stage:#f4efe6">
+          <div class="pf-browser"><div class="pf-browser__view"><img class="pf-zoom" src="lifelong-colors.png" alt="Lifelong Learning Canada colour tokens" loading="lazy" /></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Feedback ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">Feedback</h2>
+        <div class="pf-cards">
+          <div class="pf-card">
+            <span class="pf-card__label">From the team</span>
+            <p class="pf-card__body">“The Gift of Learning page… that one was a disaster.” Early on, the team found it hard to read. I redesigned it with strong contrast, real learner photos and stories, and clear copy.</p>
+          </div>
+          <div class="pf-card">
+            <span class="pf-card__label">From a senior designer</span>
+            <p class="pf-card__body">“The site tells the story well, but it doesn’t connect that story to donating.” Now a real learner story sits next to the campaign progress and the donate button.</p>
+          </div>
+          <div class="pf-card">
+            <span class="pf-card__label">Colours and consistency</span>
+            <p class="pf-card__body">Some pages felt like a different site. I simplified the greens and gave every page the same kind of hero.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Validation ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">How I Validate It</h2>
+        <div class="pf-lead">
+          <p><strong>Done:</strong> the Lifelong Learning Canada team reviewed each page, and a senior designer reviewed the site. Each step of Maria’s and David’s path has a risk and a design answer.</p>
+          <p><strong>Next:</strong> a short test with five people using the prototype: make a donation, find a program in Alberta, and check if the donation gives a tax receipt. After launch, I want to track how many people click Donate and finish on Zeffy, how many Hub searches return no results, and clicks in the thank you email.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── How I used AI ─── -->
+    <section class="pf-section">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">How I Used AI</h2>
+        <div class="pf-cards">
+          <div class="pf-card">
+            <span class="pf-card__label">The small stuff</span>
+            <p class="pf-card__body">Alignment, spacing, checking that every section lined up. The repetitive things that eat up a lot of time.</p>
+          </div>
+          <div class="pf-card">
+            <span class="pf-card__label">Fonts and colors</span>
+            <p class="pf-card__body">When I got stuck, I asked for font pairings and color options, looked at them side by side and chose myself.</p>
+          </div>
+          <div class="pf-card">
+            <span class="pf-card__label">Moving faster</span>
+            <p class="pf-card__body">It helped me build the components and the design system in Figma much faster, so I had more time for the design itself.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Final ─── -->
+    <section class="pf-final">
+      <div class="pf-wrap">
+        <h2 class="project-section-title pf-title">See the Full Design</h2>
+        <p>All the pages, the mobile versions, the sitemap, the user flows, the wireframes and the design system are in Figma.</p>
+        <div class="pf-btns"><a href="https://www.figma.com/design/nwnEfswx4xMTpzGlQBsQtA/Lifelong-Learning-Canada" target="_blank" class="pf-btn">View Figma File</a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="pf-lightbox" id="pfLightbox"><button class="pf-lightbox__close" aria-label="Close">&times;</button><img alt="" /></div>
+  <script src="case.js"></script>
+
+</body>
+</html>
