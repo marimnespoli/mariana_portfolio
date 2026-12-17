@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bio · duas formas de mostrar o vídeo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#141414}a:hover{color:#3b5bdb}
+.hs-type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;animation:hs-type 8s steps(17,end) infinite}
+@keyframes hs-type{0%{max-width:0}22%{max-width:420px}100%{max-width:420px}}
+.zi{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pj:hover .zi{transform:scale(1.05)}
+.pj{color:#141414;text-decoration:none}
+.scrib{opacity:0;animation:scrib-in .9s .3s ease forwards}
+.scrib path{stroke-dasharray:.72 .28;animation:scrib-run 6s linear infinite}
+@keyframes scrib-in{to{opacity:1}}
+@keyframes scrib-run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.scrib{animation:none;opacity:1}.scrib path{animation:none;stroke-dasharray:none}}
+.hs-type{animation-name:hs-type2!important;animation-timing-function:steps(7,end)!important}
+@keyframes hs-type2{0%{max-width:0}22%{max-width:130px}100%{max-width:130px}}
+@media (max-width:900px){.bio{grid-template-columns:1fr!important;gap:28px!important}.feat{grid-template-columns:1fr!important;gap:28px!important}.feat .fimg{order:-1}}
+@media (max-width:760px){.main{margin-right:0!important}.rail{display:none!important}.g2,.g3{grid-template-columns:1fr!important}}
+@media (max-width:760px){.bento{grid-template-columns:1fr!important}.bento > a{grid-column:auto!important;grid-row:auto!important}.wrap{padding-left:24px!important;padding-right:24px!important}.hero-fig{position:static!important;width:100%!important;height:auto!important;margin-top:24px}.hero{height:auto!important}.big{font-size:84px!important}.feat{grid-template-columns:1fr!important}.steps{grid-template-columns:1fr!important}.end{height:auto!important}.end-fig{position:static!important;width:100%!important;height:auto!important}}
+@media (prefers-reduced-motion:reduce){.hs-type,.card{animation:none;transition:none}.hs-type{max-width:none}}
+</style>
+
+</head>
+<body>
+<div class="tela">
+
+<div style="background: #fafafa; font-family: Inter, system-ui, sans-serif; color: #141414; padding-top: 56px">
+  <p class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 0 72px 24px; box-sizing: border-box; font-size: 14px; font-weight: 700; color: #6f6f6f">A · Selfie em loop com botão de play</p>
+  <section class="wrap bio" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 24px 72px 96px; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 64px; align-items: center">
+    <button type="button" aria-label="Play a short video where Mariana introduces herself" style="position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; text-align: left">
+      <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #ededeb; display: flex; align-items: flex-start; justify-content: flex-start; padding: 16px; box-sizing: border-box; font-size: 12px; color: #6f6f6f">Selfie waving (looping clip)</div>
+      <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="display: inline-flex; width: 72px; height: 72px; align-items: center; justify-content: center; border-radius: 50%; background: #ffffff; box-shadow: 0 10px 30px rgba(20,20,20,.18)"><svg viewBox="0 0 24 24" style="width: 26px; height: 26px; margin-left: 4px"><path d="M7 4.5v15l12-7.5z" fill="#3b5bdb"/></svg></span></span>
+      <span class="chip" style="position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 99px; background: #ffffff; font-size: 13px; font-weight: 700; color: #141414">Watch my intro</span>
+    </button>
+    <div>
+      <h2 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.04em">a little about me</h2>
+      <p style="margin: 18px 0 0; max-width: 520px; font-size: 17px; line-height: 1.6; color: #333333">I design and build websites and apps for small businesses and non-profits. Running my own business and working with customers for years taught me what people really need: clear screens, simple flows and design that helps the business grow, not just look good.</p>
+      <a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; font-size: 15px; font-weight: 700; color: #3b5bdb; text-decoration: none">More about me <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <div style="height: 1px; background: #e2e2df; max-width: 1136px; margin: 0 auto 56px"></div>
+  <p class="wrap" style="max-width: 1280px; margin: 0 auto; padding: 0 72px 24px; box-sizing: border-box; font-size: 14px; font-weight: 700; color: #6f6f6f">B · Prévia do vídeo direto, com legenda</p>
+  <section class="wrap bio" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 24px 72px 96px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center">
+    <button type="button" aria-label="Play a short video where Mariana introduces herself" style="position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; text-align: left">
+      <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #ededeb; display: flex; align-items: flex-start; justify-content: flex-start; padding: 16px; box-sizing: border-box; font-size: 12px; color: #6f6f6f">Intro video (muted preview)</div>
+      <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="display: inline-flex; width: 72px; height: 72px; align-items: center; justify-content: center; border-radius: 50%; background: #ffffff; box-shadow: 0 10px 30px rgba(20,20,20,.18)"><svg viewBox="0 0 24 24" style="width: 26px; height: 26px; margin-left: 4px"><path d="M7 4.5v15l12-7.5z" fill="#3b5bdb"/></svg></span></span>
+      <span class="chip" style="position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); padding: 6px 12px; background: rgba(20,20,20,.75); font-size: 14px; color: #ffffff; white-space: nowrap">“Hi! I’m Mariana, a UX/UI designer in Toronto…”</span>
+      <span style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; color: #141414">
+        <span style="flex: 1; height: 4px; border-radius: 99px; background: rgba(20,20,20,.15); overflow: hidden"><span style="display: block; width: 22%; height: 100%; background: #3b5bdb"></span></span>
+        <span>sound on</span>
+      </span>
+    </button>
+    <div>
+      <h2 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -0.04em">a little about me</h2>
+      <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #333333">I design and build websites and apps for small businesses and non-profits. Running my own business and working with customers for years taught me what people really need: clear screens, simple flows and design that helps the business grow, not just look good.</p>
+      <a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; font-size: 15px; font-weight: 700; color: #3b5bdb; text-decoration: none">More about me <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</div>
+</div>
+
+<a href="./" style="position:fixed;left:16px;bottom:16px;z-index:99999;padding:8px 14px;border-radius:999px;background:rgba(20,20,20,.78);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none">← todas as telas</a>
+</body>
+</html>

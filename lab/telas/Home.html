@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Homepage, full page from the hero</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#141414}a:hover{color:#3b5bdb}
+.hs-type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;animation:hs-type 8s steps(17,end) infinite}
+@keyframes hs-type{0%{max-width:0}22%{max-width:420px}100%{max-width:420px}}
+.marquee{display:flex;width:max-content;animation:marq 30s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.card{transition:transform .25s ease}.card:hover{transform:translateY(-4px)}
+@media (max-width:760px){.bento{grid-template-columns:1fr!important}.bento > a{grid-column:auto!important;grid-row:auto!important}.wrap{padding-left:24px!important;padding-right:24px!important}.hero-fig{position:static!important;width:100%!important;height:auto!important;margin-top:24px}.hero{height:auto!important}.big{font-size:84px!important}.about{grid-template-columns:1fr!important}}
+@media (prefers-reduced-motion:reduce){.hs-type,.marquee,.card{animation:none;transition:none}.hs-type{max-width:none}}
+</style>
+
+</head>
+<body>
+<div class="tela">
+
+<div style="background: #fafafa; font-family: Inter, system-ui, sans-serif; color: #141414; overflow: hidden">
+
+  <section class="hero wrap" style="position: relative; max-width: 1280px; height: 720px; margin: 0 auto; box-sizing: border-box; padding: 40px 96px 0; overflow: hidden">
+    <header>
+      <img src="a/b4a833f54a.png" alt="Mariana" style="display: block; width: 60px; height: 60px">
+      <nav style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 18px; letter-spacing: -0.01em">
+        <a href="#work" style="text-decoration: none; color: #141414">work.</a>
+        <a href="#about" style="text-decoration: none; color: #c4c4c4">about.</a>
+        <a href="#" style="text-decoration: none; color: #c4c4c4">linkedin.</a>
+        <a href="#" style="text-decoration: none; color: #c4c4c4">github.</a>
+      </nav>
+    </header>
+    <div style="position: relative; z-index: 1; margin-top: 56px">
+      <p style="margin: 0 0 8px 6px; display: flex; align-items: center; gap: 12px; font-weight: 800; line-height: 1.1; color: #b9b9b9; letter-spacing: -0.04em"><svg viewBox="0 0 40 40" aria-hidden="true" style="width: 26px; height: 26px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#d0d0d0"/></svg><span class="hs-type" style="font-size: 27px; line-height: 1.33">hello, my name is</span></p>
+      <h1 class="big" style="margin: 0; font-weight: 900; font-size: 150px; line-height: 0.84; letter-spacing: -0.07em; color: #3b5bdb">
+        <span style="display: flex; align-items: flex-start"><span>mariana</span><svg viewBox="0 0 40 40" aria-hidden="true" style="width: 34px; height: 34px; flex: none; margin: 14px 0 0 12px"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#d0d0d0"/></svg></span>
+        <span style="display: block">mesquita</span>
+      </h1>
+      <div style="margin: 34px 0 0 6px; max-width: 320px; font-size: 14px; line-height: 1.55; color: #4a4a4a">
+        <p style="margin: 0 0 12px">I’m a <em style="font-family: 'IBM Plex Serif', Georgia, serif; color: #3b5bdb">UX/UI designer</em>, a <em>problem solver</em>, a coffee person and a <em>Brazilian</em> in Toronto.</p>
+        <p style="margin: 0">I design websites for small businesses and non-profits that feel clear, friendly and easy to use.</p>
+      </div>
+    </div>
+    <img class="hero-fig" src="a/9b2180ffba.png" alt="Illustration of Mariana working on her laptop, with blue hoop earrings" style="position: absolute; z-index: 2; right: 6px; bottom: -90px; width: 700px; height: 455px">
+  </section>
+
+  <section id="work" style="background: #3b5bdb; color: #fff">
+    <div class="wrap" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 96px 96px 72px">
+      <p style="margin: 0 0 4px 4px; display: flex; align-items: center; gap: 10px; font-size: 27px; font-weight: 800; letter-spacing: -0.04em; color: #aebcf5"><svg viewBox="0 0 40 40" aria-hidden="true" style="width: 22px; height: 22px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg>selected</p>
+      <h2 class="big" style="margin: 0 0 56px; font-size: 128px; font-weight: 900; line-height: 0.86; letter-spacing: -0.07em; color: #fff">work</h2>
+      <div class="bento" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <a href="#" class="card" style="grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; background: #fff; border-radius: 24px; overflow: hidden; text-decoration: none; color: #141414">
+        <span style="display: block; aspect-ratio: auto; flex: 1; min-height: 360px; background: #e9e6f6; overflow: hidden"><img src="a/64d497a89e.jpg" alt="Celestia project preview" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
+        <span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px 24px 24px">
+          <span style="display: block; min-width: 0">
+            <span style="display: block; font-size: 13px; font-weight: 700; color: #3b5bdb">01 · UI/UX Design · PWA</span>
+            <span style="display: block; margin-top: 6px; font-size: 34px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1">Celestia</span>
+            <span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: #666">A horoscope web app designed UX-first, then built with Claude Code.</span>
+          </span>
+          <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #3b5bdb; color: #fff; font-size: 20px">→</span>
+        </span>
+      </a>
+      <a href="#" class="card" style="; display: flex; flex-direction: column; background: #fff; border-radius: 24px; overflow: hidden; text-decoration: none; color: #141414">
+        <span style="display: block; aspect-ratio: 4 / 3; background: #e7efe9; overflow: hidden"><img src="a/483ed8f24d.jpg" alt="Lifelong Learning Canada project preview" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
+        <span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px 24px 24px">
+          <span style="display: block; min-width: 0">
+            <span style="display: block; font-size: 13px; font-weight: 700; color: #3b5bdb">02 · UI/UX Design · Volunteer</span>
+            <span style="display: block; margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1">Lifelong Learning Canada</span>
+            <span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: #666">A seven-page redesign for a charity I volunteer with.</span>
+          </span>
+          <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #3b5bdb; color: #fff; font-size: 20px">→</span>
+        </span>
+      </a>
+      <a href="#" class="card" style="; display: flex; flex-direction: column; background: #fff; border-radius: 24px; overflow: hidden; text-decoration: none; color: #141414">
+        <span style="display: block; aspect-ratio: 4 / 3; background: #f4ece2; overflow: hidden"><img src="a/57ccfaf71c.jpg" alt="Scenté project preview" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
+        <span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px 24px 24px">
+          <span style="display: block; min-width: 0">
+            <span style="display: block; font-size: 13px; font-weight: 700; color: #3b5bdb">03 · Web Design · Branding</span>
+            <span style="display: block; margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1">Scenté</span>
+            <span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: #666">A candle brand I invented, coded and designed.</span>
+          </span>
+          <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #3b5bdb; color: #fff; font-size: 20px">→</span>
+        </span>
+      </a>
+      <a href="#" class="card" style="; display: flex; flex-direction: column; background: #fff; border-radius: 24px; overflow: hidden; text-decoration: none; color: #141414">
+        <span style="display: block; aspect-ratio: 4 / 3; background: #f6efdf; overflow: hidden"><img src="a/5fb3d7716d.jpg" alt="Fortune Cookie project preview" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
+        <span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px 24px 24px">
+          <span style="display: block; min-width: 0">
+            <span style="display: block; font-size: 13px; font-weight: 700; color: #3b5bdb">04 · Front-end · Next.js</span>
+            <span style="display: block; margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1">Fortune Cookie</span>
+            <span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: #666">A playful digital fortune cookie.</span>
+          </span>
+          <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #3b5bdb; color: #fff; font-size: 20px">→</span>
+        </span>
+      </a>
+      <a href="#" class="card" style="grid-column: span 2; display: flex; flex-direction: column; background: #fff; border-radius: 24px; overflow: hidden; text-decoration: none; color: #141414">
+        <span style="display: block; aspect-ratio: 16 / 7; background: #eef3e4; overflow: hidden"><img src="a/b50c07e8e0.jpg" alt="Rick and Morty API project preview" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
+        <span style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px 24px 24px">
+          <span style="display: block; min-width: 0">
+            <span style="display: block; font-size: 13px; font-weight: 700; color: #3b5bdb">05 · Front-end · JavaScript</span>
+            <span style="display: block; margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1">Rick and Morty API</span>
+            <span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: #666">A character explorer built with a public REST API.</span>
+          </span>
+          <span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #3b5bdb; color: #fff; font-size: 20px">→</span>
+        </span>
+      </a>
+      </div>
+    </div>
+    <div aria-label="What I do" style="border-top: 1px solid rgba(255,255,255,.25); padding: 22px 0; overflow: hidden">
+      <div class="marquee" style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; color: #fff"><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">research<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">wireframes<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">UI design<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">prototyping<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">design systems<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">HTML, CSS &amp; React<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">accessibility<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">research<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">wireframes<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">UI design<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">prototyping<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">design systems<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">HTML, CSS &amp; React<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span><span style="display: inline-flex; align-items: center; gap: 24px; padding-right: 24px">accessibility<svg viewBox="0 0 40 40" aria-hidden="true" style="width: 18px; height: 18px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#aebcf5"/></svg></span></div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap about" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 140px 96px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: center">
+    <div>
+      <p style="margin: 0 0 4px 4px; display: flex; align-items: center; gap: 10px; font-size: 27px; font-weight: 800; letter-spacing: -0.04em; color: #b9b9b9"><svg viewBox="0 0 40 40" aria-hidden="true" style="width: 22px; height: 22px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#d0d0d0"/></svg>a little</p>
+      <h2 class="big" style="margin: 0 0 32px; font-size: 128px; font-weight: 900; line-height: 0.86; letter-spacing: -0.07em; color: #3b5bdb">about me</h2>
+      <p style="margin: 0 0 16px; max-width: 54ch; font-size: 17px; line-height: 1.65; color: #444">Before design, I ran my own small food business in Brazil. I built its website, its online menu and its ads, and I talked to customers every day. That is where I learned that good design is mostly about listening.</p>
+      <p style="margin: 0 0 28px; max-width: 54ch; font-size: 17px; line-height: 1.65; color: #444">Today I’m a UX/UI designer in Toronto, with a certificate in Web Design and Development. I design in Figma and build in HTML, CSS and React, and I’m open to UX/UI and product design roles.</p>
+      <a href="#" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: #141414; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none">More about me →</a>
+    </div>
+    <img src="a/b4a833f54a.png" alt="Drawing of Mariana’s face" style="display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 1; justify-self: center">
+  </section>
+
+  <section class="wrap" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 160px 96px 48px">
+    <p style="margin: 0 0 4px 4px; display: flex; align-items: center; gap: 10px; font-size: 27px; font-weight: 800; letter-spacing: -0.04em; color: #b9b9b9"><svg viewBox="0 0 40 40" aria-hidden="true" style="width: 22px; height: 22px; flex: none"><path d="M20 3C21 14 26 19 37 20C26 21 21 26 20 37C19 26 14 21 3 20C14 19 19 14 20 3Z" fill="#d0d0d0"/></svg>let’s</p>
+    <h2 class="big" style="margin: 0 0 40px; font-size: 128px; font-weight: 900; line-height: 0.86; letter-spacing: -0.07em; color: #3b5bdb">work together</h2>
+    <a href="#" style="font-size: 36px; font-weight: 700; letter-spacing: -0.03em; color: #141414; text-underline-offset: 8px">marimnespoli@gmail.com</a>
+    <div style="margin-top: 120px; padding-top: 24px; border-top: 1px solid #e4e4e4; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #8a8a8a">
+      <span style="font-family: ui-monospace, Menlo, monospace">mariana.<span style="color: #3b5bdb">say</span>("hi");</span>
+      <span style="display: flex; gap: 20px"><a href="#" style="color: #555">LinkedIn</a><a href="#" style="color: #555">GitHub</a><span>© 2026 Mariana Mesquita</span></span>
+    </div>
+  </section>
+</div>
+</div>
+
+<a href="./" style="position:fixed;left:16px;bottom:16px;z-index:99999;padding:8px 14px;border-radius:999px;background:rgba(20,20,20,.78);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none">← todas as telas</a>
+</body>
+</html>

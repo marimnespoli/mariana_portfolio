@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bio · três novos layouts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital@1&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#141414}a:hover{color:#3b5bdb}
+.hs-type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;animation:hs-type 8s steps(17,end) infinite}
+@keyframes hs-type{0%{max-width:0}22%{max-width:420px}100%{max-width:420px}}
+.zi{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pj:hover .zi{transform:scale(1.05)}
+.pj{color:#141414;text-decoration:none}
+.scrib{opacity:0;animation:scrib-in .9s .3s ease forwards}
+.scrib path{stroke-dasharray:.72 .28;animation:scrib-run 6s linear infinite}
+@keyframes scrib-in{to{opacity:1}}
+@keyframes scrib-run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.scrib{animation:none;opacity:1}.scrib path{animation:none;stroke-dasharray:none}}
+.hs-type{animation-name:hs-type2!important;animation-timing-function:steps(7,end)!important}
+@keyframes hs-type2{0%{max-width:0}22%{max-width:130px}100%{max-width:130px}}
+@media (max-width:900px){.bio{grid-template-columns:1fr!important;gap:28px!important}.feat{grid-template-columns:1fr!important;gap:28px!important}.feat .fimg{order:-1}}
+@media (max-width:760px){.main{margin-right:0!important}.rail{display:none!important}.g2,.g3{grid-template-columns:1fr!important}}
+@media (max-width:760px){.bento{grid-template-columns:1fr!important}.bento > a{grid-column:auto!important;grid-row:auto!important}.wrap{padding-left:24px!important;padding-right:24px!important}.hero-fig{position:static!important;width:100%!important;height:auto!important;margin-top:24px}.hero-figwrap{position:relative!important;right:auto!important;bottom:auto!important;width:100%!important;height:auto!important;aspect-ratio:640/416;margin-top:96px;margin-bottom:-2.97%}.hero{height:auto!important}.big{font-size:84px!important}.feat{grid-template-columns:1fr!important}.steps{grid-template-columns:1fr!important}.end{height:auto!important}.end-fig{position:static!important;width:100%!important;height:auto!important}}
+@media (prefers-reduced-motion:reduce){.hs-type,.card{animation:none;transition:none}.hs-type{max-width:none}}
+#work{background:#eef1fb!important;box-shadow:0 0 0 100vmax #eef1fb;clip-path:inset(0 -100vmax);padding-bottom:0!important}
+.more{background:#fafafa!important;box-shadow:0 0 0 100vmax #fafafa;clip-path:inset(0 -100vmax);margin-top:96px!important;padding:72px 0 96px!important}
+.bio{background:#eef1fb!important;box-shadow:0 0 0 100vmax #eef1fb;clip-path:inset(0 -100vmax);padding:88px 72px!important}
+@media (max-width:760px){.more .g3{grid-template-columns:1fr!important;gap:0!important;margin-top:16px!important}.more .g3>a{display:grid!important;grid-template-columns:96px minmax(0,1fr);column-gap:16px;align-items:center;padding:16px 0;border-top:1px solid #e3e3e0}.more .g3>a>span:nth-child(1){grid-row:1/3}.more .g3>a>span:nth-child(1) img{aspect-ratio:1/1!important}.more .g3>a>span:nth-child(2){margin-top:0!important;font-size:16px!important;align-self:end}.more .g3>a>span:nth-child(3){margin-top:2px!important;font-size:13px!important;align-self:start}}
+@media (max-width:760px){.hero-c{height:auto!important;padding:28px 24px 0!important}.herotext{margin-top:56px!important}.hc-h1{font-size:52px!important}.hc-bio{margin:28px 0 0!important;width:auto!important;font-size:16px!important}.hc-fig{position:relative!important;right:auto!important;bottom:auto!important;width:100%!important;height:auto!important;aspect-ratio:700/455;margin-top:40px;margin-bottom:-5.86%}.hc-fig img{height:100%!important}}
+</style>
+
+</head>
+<body>
+<div class="tela">
+
+<div style="background: #fafafa; font-family: Inter, system-ui, sans-serif; color: #141414; padding: 72px 72px 96px; box-sizing: border-box">
+<p style="max-width: 1136px; margin: 0 auto 24px; font-size: 14px; font-weight: 700; color: #6f6f6f">1 · Vídeo em cima, texto centralizado embaixo</p>
+  <section style="max-width: 1136px; margin: 0 auto; text-align: center">
+    <div style="max-width: 760px; margin: 0 auto"><button type="button" aria-label="Play a short video where Mariana introduces herself" style="position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left"><div data-picture-slot style="width: 100%; aspect-ratio: 16 / 9; background: #ededeb; display: flex; align-items: flex-start; justify-content: flex-start; padding: 16px; box-sizing: border-box; font-size: 12px; color: #6f6f6f">Selfie waving (looping clip)</div><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="display: inline-flex; width: 72px; height: 72px; align-items: center; justify-content: center; border-radius: 50%; background: #ffffff; box-shadow: 0 10px 30px rgba(20,20,20,.18)"><svg viewBox="0 0 24 24" style="width: 26px; height: 26px; margin-left: 4px"><path d="M7 4.5v15l12-7.5z" fill="#3b5bdb"/></svg></span></span><span style="position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 99px; background: #ffffff; font-size: 13px; font-weight: 700; color: #141414">Watch my intro</span></button></div>
+    <div style="max-width: 600px; margin: 36px auto 0"><h2 style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">a little about me</h2><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #333333">I design and build websites and apps for small businesses and non-profits. Running my own business and working with customers for years taught me what people really need: clear screens, simple flows and design that helps the business grow, not just look good.</p><a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; font-size: 15px; font-weight: 700; color: #3b5bdb; text-decoration: none">More about me <span aria-hidden="true">→</span></a></div>
+  </section>
+  <div style="height: 1px; background: #e2e2df; max-width: 1136px; margin: 80px auto"></div>
+<p style="max-width: 1136px; margin: 0 auto 24px; font-size: 14px; font-weight: 700; color: #6f6f6f">2 · Texto à esquerda, vídeo à direita com legenda</p>
+  <section style="max-width: 1136px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 72px; align-items: center">
+    <div><h2 style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">a little about me</h2><p style="margin: 18px 0 0; max-width: 540px; font-size: 18px; line-height: 1.6; color: #333333">I design and build websites and apps for small businesses and non-profits. Running my own business and working with customers for years taught me what people really need: clear screens, simple flows and design that helps the business grow, not just look good.</p><a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; font-size: 15px; font-weight: 700; color: #3b5bdb; text-decoration: none">More about me <span aria-hidden="true">→</span></a></div>
+    <figure style="margin: 0"><button type="button" aria-label="Play a short video where Mariana introduces herself" style="position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #ededeb; display: flex; align-items: flex-start; justify-content: flex-start; padding: 16px; box-sizing: border-box; font-size: 12px; color: #6f6f6f">Selfie waving (looping clip)</div><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="display: inline-flex; width: 72px; height: 72px; align-items: center; justify-content: center; border-radius: 50%; background: #ffffff; box-shadow: 0 10px 30px rgba(20,20,20,.18)"><svg viewBox="0 0 24 24" style="width: 26px; height: 26px; margin-left: 4px"><path d="M7 4.5v15l12-7.5z" fill="#3b5bdb"/></svg></span></span><span style="position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 99px; background: #ffffff; font-size: 13px; font-weight: 700; color: #141414">Watch my intro</span></button><figcaption style="margin-top: 12px; font-size: 13px; color: #6f6f6f">A quick hello from Toronto</figcaption></figure>
+  </section>
+  <div style="height: 1px; background: #e2e2df; max-width: 1136px; margin: 80px auto"></div>
+<p style="max-width: 1136px; margin: 0 auto 24px; font-size: 14px; font-weight: 700; color: #6f6f6f">3 · Vídeo largo com um cartão de texto por cima</p>
+  <section style="max-width: 1136px; margin: 0 auto; position: relative; padding-bottom: 140px">
+    <button type="button" aria-label="Play a short video where Mariana introduces herself" style="position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left"><div data-picture-slot style="width: 100%; aspect-ratio: 21 / 9; background: #ededeb; display: flex; align-items: flex-start; justify-content: flex-start; padding: 16px; box-sizing: border-box; font-size: 12px; color: #6f6f6f">Selfie waving (looping clip)</div><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 18%"><span aria-hidden="true" style="display: inline-flex; width: 72px; height: 72px; align-items: center; justify-content: center; border-radius: 50%; background: #ffffff; box-shadow: 0 10px 30px rgba(20,20,20,.18)"><svg viewBox="0 0 24 24" style="width: 26px; height: 26px; margin-left: 4px"><path d="M7 4.5v15l12-7.5z" fill="#3b5bdb"/></svg></span></span></button>
+    <div style="position: absolute; left: 48px; bottom: 0; width: 520px; box-sizing: border-box; padding: 32px 36px; background: #ffffff; box-shadow: 0 20px 50px rgba(20,20,20,.10)"><h2 style="margin: 0; font-size: 34px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">a little about me</h2><p style="margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: #333333">I design and build websites and apps for small businesses and non-profits. Running my own business and working with customers for years taught me what people really need: clear screens, simple flows and design that helps the business grow, not just look good.</p><a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; font-size: 15px; font-weight: 700; color: #3b5bdb; text-decoration: none">More about me <span aria-hidden="true">→</span></a></div>
+  </section>
+</div>
+</div>
+
+<a href="./" style="position:fixed;left:16px;bottom:16px;z-index:99999;padding:8px 14px;border-radius:999px;background:rgba(20,20,20,.78);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none">← todas as telas</a>
+</body>
+</html>
