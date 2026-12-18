@@ -39,7 +39,7 @@
 }
 
 .cs-title {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
   font-size: 80px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -122,7 +122,7 @@
 }
 
 .cs-meta-label {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 2.5px;
@@ -441,7 +441,7 @@
 
 
 .cs-overview-label {
-  font-family: var(--font-heading) !important;
+  font-family: 'Inter', sans-serif !important;
   font-size: 16px !important;
   font-weight: 500 !important;
   letter-spacing: 2px !important;
@@ -451,7 +451,7 @@
 }
 
 .cs-overview-heading {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
   font-size: 28px;
   font-weight: 500;
   color: var(--navy);
@@ -485,7 +485,7 @@
 }
 
 .cs-info-label {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -578,7 +578,7 @@
 }
 
 .cs-design-label {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
   font-size: 36px;
   font-weight: 600;
   color: var(--navy);
@@ -648,7 +648,7 @@
 }
 
 .cs-design-item__num {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
   font-size: 48px;
   font-weight: 600;
   color: #e8e8e8;
@@ -656,7 +656,7 @@
 }
 
 .cs-design-item__title {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
   font-size: 16px;
   font-weight: 500;
   color: var(--navy);
@@ -963,7 +963,7 @@
 }
 
 .cs-demo__label {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
   font-size: 36px;
   font-weight: 600;
   color: var(--navy);
@@ -1158,7 +1158,7 @@
 }
 
 .cs2-meta-link:hover {
-  color: #7b70bf;
+  color: #3b5bdb;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1274,8 +1274,8 @@
 }
 
 .cs2-btn--primary:hover {
-  border-color: #7b70bf;
-  color: #7b70bf;
+  border-color: #3b5bdb;
+  color: #3b5bdb;
   opacity: 1;
 }
 
@@ -1286,8 +1286,8 @@
 }
 
 .cs2-btn--outline:hover {
-  border-color: #7b70bf;
-  color: #7b70bf;
+  border-color: #3b5bdb;
+  color: #3b5bdb;
   opacity: 1;
 }
 
@@ -1860,7 +1860,7 @@
 }
 
 .cs2-rationale__arrow {
-  color: #7b70bf;
+  color: #3b5bdb;
   font-family: 'Courier New', monospace;
   font-size: 11px;
   flex-shrink: 0;
@@ -1886,7 +1886,7 @@
 }
 
 .cs2-highlight-card:hover {
-  border-color: #7b70bf60;
+  border-color: #3b5bdb60;
 }
 
 .cs2-highlight-card__top {
@@ -1957,7 +1957,7 @@
 .cs2-result-card__title em {
   font-style: italic;
   font-weight: 400;
-  color: #7b70bf;
+  color: #3b5bdb;
 }
 
 .cs2-result-card__sub {
@@ -2041,7 +2041,7 @@
 }
 
 .cs2-char-card:hover {
-  border-color: #7b70bf;
+  border-color: #3b5bdb;
 }
 
 .cs2-char-card img {
@@ -2145,7 +2145,7 @@
 }
 
 .cs2-char-proof__card:hover {
-  border-color: #7b70bf;
+  border-color: #3b5bdb;
 }
 
 .cs2-char-proof__card--left,
@@ -2204,8 +2204,8 @@
 
 .cs2-miniapp__input:focus,
 .cs2-miniapp__select:focus {
-  border-color: #7b70bf;
-  color: #7b70bf;
+  border-color: #3b5bdb;
+  color: #3b5bdb;
 }
 
 .cs2-miniapp__select {
@@ -2240,7 +2240,7 @@
   background: transparent;
 }
 
-.cs2-rm-card:hover { border-color: #7b70bf; }
+.cs2-rm-card:hover { border-color: #3b5bdb; }
 
 .cs2-rm-card img {
   width: 100%;
@@ -2349,7 +2349,7 @@
   margin: 12px 0 16px;
 }
 
-.cs2-bento-hero__accent { color: #7b70bf; }
+.cs2-bento-hero__accent { color: #3b5bdb; }
 
 .cs2-bento-hero__desc {
   font-family: 'Inter', sans-serif;
@@ -2424,7 +2424,7 @@
 /* ── ③ Multi-device — full width ── */
 .cs2-bento-devices {
   grid-column: 1 / 13;
-  background: linear-gradient(135deg, #f5f3ff 0%, #f0f9ff 50%, #fef9f0 100%);
+  background: linear-gradient(135deg, #eef1fb 0%, #f0f9ff 50%, #fef9f0 100%);
   border-color: #e8e8e8;
 }
 
@@ -2659,8 +2659,8 @@
 }
 
 .cs2-process-step--active .cs2-process-step__n {
-  background: #7b70bf;
-  border-color: #7b70bf;
+  background: #3b5bdb;
+  border-color: #3b5bdb;
   color: #fff;
 }
 
@@ -2672,7 +2672,7 @@
 /* ── ⑦ Tech Stack — col 9-12 ── */
 .cs2-bento-stack {
   grid-column: 9 / 13;
-  background: linear-gradient(145deg, #f5f3ff 0%, #fef9f0 100%);
+  background: linear-gradient(145deg, #eef1fb 0%, #fef9f0 100%);
 }
 
 .cs2-bento-stack__rows {
@@ -2727,7 +2727,7 @@
 .cs2-bento-result__title em {
   font-style: italic;
   font-weight: 400;
-  color: #7b70bf;
+  color: #3b5bdb;
 }
 
 .cs2-bento-result__sub {

@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<base href="/projects/">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lifelong Learning Canada | Mariana Mesquita</title>
   <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="project.css" />
+  <link rel="stylesheet" href="/projects/project.css" />
   <link rel="stylesheet" href="case.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -382,21 +383,31 @@
       .ll-cards { grid-template-columns: 1fr; padding: var(--space-md) 24px 0; }
     }
   </style>
+<style>
+:root{--font-heading:'Inter',sans-serif}
+h1,h2,h3{font-family:'Inter',sans-serif}
+a:hover,.cs-nav a:hover,.cs2-project-link:hover,.cs2-meta-link:hover{color:#3b5bdb!important;opacity:1!important}
+.cs2-btn--outline:hover{border-color:#3b5bdb!important;color:#3b5bdb!important}
+.cs2-btn--primary:hover{background:#3b5bdb!important;border-color:#3b5bdb!important;color:#fff!important}
+::selection{background:#3b5bdb;color:#fff}
+</style>
+<style>.lab-head nav a:hover{color:#3b5bdb!important}@media (max-width:760px){.lab-head{padding:24px 24px 0!important}.lab-head nav{font-size:16px!important}}</style>
+<style id="btn-hover-rule">/* regra unica de hover dos botoes */
+.pf-btn,.ll-btn,.ll-final__btn,.sc-btn,.sc-final__btn,.cel-btn,.cel-final__btn,.fc-btn,.fc-final__btn,.rm-btn,.rm-final__btn,.cs2-btn,.cs-live-btn{transition:background .2s,color .2s,border-color .2s!important}
+a.pf-btn:hover,a.ll-btn:hover,a.ll-final__btn:hover,a.sc-btn:hover,a.sc-final__btn:hover,a.cel-btn:hover,a.cel-final__btn:hover,a.fc-btn:hover,a.fc-final__btn:hover,a.rm-btn:hover,a.rm-final__btn:hover,a.cs2-btn:hover,a.cs2-btn--dark:hover,a.cs-live-btn:hover,.cs2-btn:hover,.cs-live-btn:hover{background:#eef1fb!important;border-color:#3b5bdb!important;color:#3b5bdb!important;opacity:1!important}
+</style>
 </head>
 <body>
 
-  <header class="header-row">
-    <a href="../index.html" class="header__logo" data-logo-3d data-model="../assets/models/letter-m.glb" data-fallback="../assets/models/letter-m-fallback.png" aria-label="Home">
-      <canvas class="header__logo-canvas" aria-hidden="true"></canvas>
-      <img class="header__logo-fallback" src="../assets/models/letter-m-fallback.png" alt="" />
-    </a>
-    <nav class="header__nav-pill">
-      <a href="../index.html#work" class="header__nav-link">Work</a>
-      <a href="../about.html" class="header__nav-link">About</a>
-      <a href="https://www.linkedin.com/in/mariana-mesquita-16845829a/" target="_blank" class="header__nav-link">LinkedIn</a>
-      <a href="https://github.com/marimnespoli" target="_blank" class="header__nav-link">GitHub</a>
+  <header class="lab-head" style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:40px 72px 0;font-family:Inter,system-ui,sans-serif">
+    <a href="/" aria-label="Home" style="display:inline-block"><img src="/assets/home/2892da9e4f.svg" alt="Mariana Mesquita" style="display:block;width:auto;height:64px"></a>
+    <nav style="display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:18px;line-height:1.35;letter-spacing:-0.01em">
+      <a href="/#work" style="text-decoration:none;color:#141414">work.</a>
+      <a href="/#about" style="text-decoration:none;color:#8a8a8a">about.</a>
+      <a href="https://www.linkedin.com/in/mariana-mesquita-16845829a/" target="_blank" style="text-decoration:none;color:#8a8a8a">linkedin.</a>
+      <a href="https://github.com/marimnespoli" target="_blank" style="text-decoration:none;color:#8a8a8a">github.</a>
+      <a href="/RESUME.pdf" target="_blank" style="text-decoration:none;color:#8a8a8a">view my resume.</a>
     </nav>
-    <div class="header-row__spacer" aria-hidden="true"></div>
   </header>
 
   <main>
